@@ -1,22 +1,36 @@
-#include <iostream>
-#include <cmath>
 #ifndef FUNCTION_DEFINE_H
 #define FUNCTION_DEFINE_H
-
+#include <iostream>
+#include <vector>
+#include <array>
 class func_define{
     private:
-    double coeff_;
-    double coeff_pow;
-    double var_pow;
-    double constant;
-
+    int deg;
+    std::vector<double>coeff_n;
     public:
-    func_define(double COEFF, double COEFF_POW, double VAR_POW, double CONSTANT)
-    :coeff_(COEFF),coeff_pow(COEFF_POW),var_pow(VAR_POW),constant(CONSTANT)
+    func_define(int DEGREE)
+    :deg(DEGREE),coeff_n(DEGREE+1)
     {}
-    double operator()(double x)
+    double operator()(double x)const
     {
-        return std::pow(coeff_,coeff_pow)*std::pow(x,var_pow)+constant;
+        double S = coeff_n[deg];
+        for(int i=deg-1;i>=0;--i)
+        {
+            S = S*x + coeff_n[i];
+        }
+        return S;
+    }
+    void set_coeff(int k,double value)
+    {
+        if(k>deg+1)
+        {
+            std::cerr<<"Invalid input, make sure that [int]value in 'set_coeff' is no greater than [deg]+1";
+        }
+        else
+        {
+            coeff_n[k] = value;
+        }
+
     }
 };
 #endif
