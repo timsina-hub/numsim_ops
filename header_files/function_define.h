@@ -22,7 +22,7 @@ class func_define{
     }
     void set_coeff(int k,double value)
     {
-        if(k>deg+1)
+        if(k<0 || k>deg)
         {
             std::cerr<<"Invalid input, make sure that [int]value in 'set_coeff' is no greater than [deg]+1";
         }
