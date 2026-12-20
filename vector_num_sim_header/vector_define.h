@@ -20,7 +20,7 @@ class Vector_define{
     Vector_define(const std::vector<double>&COORDINATES)
     :dimentions(COORDINATES.size()),coordinates(COORDINATES)
     {}
-    double operator[](int index)
+    double& operator[](int index)
     {
         return coordinates[index];    
     }
@@ -69,6 +69,21 @@ class Vector_define{
         double magnetude_B = B.magnetude_vector();
         double projection = dot_product(B)/magnetude_B;
         return projection;
+    }
+
+    Vector_define vector_projection(const Vector_define& D)const
+    {
+        Vector_define vectorp(dimentions);
+        for(int i=0;i<dimentions;i++)
+        {
+            double prd = dot_product(D);
+            for(int i=0;i<dimentions;i++)
+            {
+                vectorp[i] = (prd/std::pow(D.magnetude_vector(),2))*D[i];
+            }
+            return vectorp[i];
+            
+        }
     }
 
 
