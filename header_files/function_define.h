@@ -1,6 +1,7 @@
 #ifndef FUNCTION_DEFINE_H
 #define FUNCTION_DEFINE_H
 #include <iostream>
+#include <cmath>
 #include <vector>
 #include <array>
 class func_define{
