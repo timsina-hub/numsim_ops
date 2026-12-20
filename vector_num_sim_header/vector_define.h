@@ -10,7 +10,7 @@ Author: Prasanna Timsina
 #include "../../numsim_ops/header_files/numsim_calc_define.h"
 
 class Vector_define{
-    private:
+    protected:
     int dimentions;
     std::vector<double>coordinates;
     public:
@@ -27,7 +27,7 @@ class Vector_define{
     const double& operator[](int index)const{
         return coordinates[index];
     }
-    Vector_define add_vector(const Vector_define& B)
+    Vector_define add_vector(const Vector_define& B)const
     {
         Vector_define C(dimentions);
         if(dimentions != B.dimentions)
@@ -81,11 +81,63 @@ class Vector_define{
             {
                 vectorp[i] = (prd/std::pow(D.magnetude_vector(),2))*D[i];
             }
-            return vectorp[i];
+            return vectorp;
             
         }
     }
+    
 
+
+};
+class matrix
+{
+    protected:
+    int rows;
+    int cols;
+
+    std::vector<Vector_define>c_matrix;
+    
+    public:
+    matrix(int ROWS,int COLS)
+    :rows(ROWS),cols(COLS),c_matrix(rows,Vector_define(cols))
+    {}
+    int get_rows()const{
+        return rows;
+    }
+    int get_cols()const{
+        return cols;
+    }
+    Vector_define& operator[](int index)
+    {
+        return c_matrix[index];
+    }
+    const Vector_define& operator[](int index)const
+    {
+        return c_matrix[index];
+    }
+    matrix add_matrix(const matrix& A)const
+    {
+        if(rows != A.rows || cols!=A.cols)
+        {
+            throw std::invalid_argument("Both vectors must be same: ");
+        }
+        matrix C(rows,cols);
+        for(int i=0;i<rows;i++)
+        {
+            C.c_matrix[i] = c_matrix[i].add_vector(A[i]);
+        }
+        return C;
+    }
+    matrix Multiply_Matrix(const matrix& B)
+    {
+        matrix dummy_matrix(rows,cols);
+        for(int i=0;i<rows;i++)
+        {
+            dummy_matrix.c_matrix[i] = c_matrix[i].dot_product(B[i]);
+        }
+        return dummy_matrix;
+    }
+    
 
 
 };
