@@ -128,16 +128,35 @@ class matrix
         }
         return C;
     }
-    matrix Multiply_Matrix(const matrix& B)
+    matrix Multiply_Matrix(const matrix& B) const
     {
-        matrix dummy_matrix(rows,cols);
-        for(int i=0;i<rows;i++)
+        if (cols != B.rows)
         {
-            dummy_matrix.c_matrix[i] = c_matrix[i].dot_product(B[i]);
+            throw std::invalid_argument(
+            "Matrix dimensions are incompatible"
+        );
         }
-        return dummy_matrix;
-    }
-    
+
+        matrix C(rows, B.cols);
+
+        for (int i = 0; i < rows; i++)
+        {
+            for (int j = 0; j < B.cols; j++)
+            {
+                double sum = 0.0;
+
+                for (int k = 0; k < cols; k++)
+                {
+                    sum += c_matrix[i][k] * B[k][j];
+                }
+
+                C[i][j] = sum;
+            }
+        }
+
+        return C;
+}
+
 
 
 };
