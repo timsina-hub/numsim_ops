@@ -85,6 +85,27 @@ class Vector_define{
             
         }
     }
+    Vector_define cross_product(const Vector_define& B) const
+    {
+        if (dimentions != 3 || B.dimentions != 3)
+        {
+            throw std::invalid_argument(
+            "Cross product requires three-dimensional vectors"
+            );
+        }
+
+        Vector_define C(3);
+
+        for (int i = 0; i < 3; ++i)
+        {
+            int j = (i + 1) % 3;
+            int k = (i + 2) % 3;
+
+            C[i] = (*this)[j] * B[k]- (*this)[k] * B[j];
+        }
+
+        return C;
+}
     
 
 
@@ -155,8 +176,65 @@ class matrix
         }
 
         return C;
-}
+    }
+    double determinant() const
+    {
+        if (rows != cols)
+        {
+            throw std::invalid_argument(
+            "Determinant requires a square matrix"
+            );
+        }
 
+        matrix U = *this;
+
+        int sign = 1;
+
+        for (int k = 0; k < rows; ++k)
+        {
+        
+            int pivot = k;
+
+            for (int i = k + 1; i < rows; ++i)
+            {
+                if (std::abs(U[i][k]) > std::abs(U[pivot][k]))
+                {
+                    pivot = i;
+                }
+            }
+
+            if (U[pivot][k] == 0.0)
+            {
+                return 0.0;
+            }
+            if (pivot != k)
+            {
+                std::swap(U[k], U[pivot]);
+                sign = -sign;
+            }
+
+    
+            for (int i = k + 1; i < rows; ++i)
+            {
+                double m = U[i][k] / U[k][k];
+
+                for (int j = k + 1; j < cols; ++j)
+                {
+                    U[i][j] -= m * U[k][j];
+                }
+
+                U[i][k] = 0.0;
+            }
+        }
+        double det = sign;
+
+        for (int i = 0; i < rows; ++i)
+        {
+            det *= U[i][i];
+        }
+
+        return det;
+    }
 
 
 };

@@ -2,6 +2,7 @@
 #define NUMSIM_CALC_DEFINE_H
 
 #include "function_define.h"
+#include <utility>
 class numsim_calc_define{
     public:
     double accumulator(func_define& f, double starting_point, double ending_point, double numer_of_rectangles)
